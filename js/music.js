@@ -23,9 +23,33 @@ document.addEventListener('DOMContentLoaded', function() {
     const albumArt = document.getElementById('albumArt');
     const widget = document.querySelector('.music-widget');
 
+    const MARQUEE_SPEED = 30; // px per second
+    let titleTimer = null;
+
+    function setTitle(text) {
+        const copies = songTitle.querySelectorAll('.song-title');
+        copies.forEach(copy => { copy.textContent = text; });
+        // Same scroll speed whatever the title length
+        songTitle.style.setProperty('--marquee-duration', `${copies[0].offsetWidth / MARQUEE_SPEED}s`);
+        // Start the new title from the beginning
+        copies.forEach(copy => { copy.style.animation = 'none'; });
+        void songTitle.offsetWidth;
+        copies.forEach(copy => { copy.style.animation = ''; });
+    }
+
+    // Fade the old title out, swap it, fade the new one in
+    function changeTitle(text) {
+        clearTimeout(titleTimer);
+        songTitle.classList.add('switching');
+        titleTimer = setTimeout(() => {
+            setTitle(text);
+            songTitle.classList.remove('switching');
+        }, 250);
+    }
+
     // 初始化播放器
     function loadSong(song) {
-        songTitle.innerText = `${song.title} - ${song.artist}`;
+        changeTitle(`${song.title} - ${song.artist}`);
         audio.src = song.url;
         albumArt.style.backgroundImage = `url("${song.cover}")`;
         
