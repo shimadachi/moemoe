@@ -181,6 +181,7 @@ body {
   z-index: 3;
   /* keeps the button bar in place; the empty area lets clicks through */
   padding-top: 80px;
+  padding-left: 360px;
   pointer-events: none;
 }
 
@@ -197,6 +198,13 @@ nav {
   margin-left: 360px;
   top: -15px;
   left: 12px;
+}
+
+/* only as wide as its buttons; the bare nav rule above also styles .page-nav */
+.button-bar {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0;
 }
 
 .nav-links {
@@ -241,8 +249,17 @@ nav {
   width: 24px;
 }
 
-.link-home {
-  border-left: 1px solid #333;
+.nav-links li:first-child a {
+  border-radius: 15px 0 0 15px;
+}
+
+.nav-links li:last-child a {
+  border-radius: 0 15px 15px 0;
+  border-right: none;
+}
+
+.nav-links li a::after {
+  border-radius: inherit;
 }
 
 .post-list {
@@ -785,6 +802,9 @@ nav {
   }
   .main-layout {
     display: block;
+  }
+  .header {
+    padding-left: 0;
   }
   nav {
     margin-left: 0;
